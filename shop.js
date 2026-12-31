@@ -102,13 +102,55 @@ async function start() {
   const boxes = [...document.querySelectorAll(".mod input")];
   const system = () => document.querySelector("input[name=system]:checked")?.value;
   const picks = () => boxes.filter(b => b.checked).map(b => b.value);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let lastCount = 0, ready = false;
+
+  // Swaps the words in one part of the button: old ones roll out, new ones roll in, and the space between eases to fit.
+  const roll = (slot, text, up) => {
+    const before = slot.querySelector("span:not(.old)");
+    if ((before?.textContent ?? "") === text) return;
+    const from = slot.getBoundingClientRect().width;
+    // Fast ticking: whatever was still rolling finishes at once.
+    for (const running of slot.getAnimations({ subtree: true })) running.cancel();
+    slot.querySelectorAll(".old").forEach(o => o.remove());
+    const next = document.createElement("span");
+    next.textContent = text;
+    slot.append(next);
+    if (!before) { if (!ready || calm.matches) return; } else before.className = "old";
+    const to = next.getBoundingClientRect().width;
+    if (!ready || calm.matches) { before.remove(); return; }
+    const timing = { duration: 280, easing: "cubic-bezier(.2,.8,.3,1)" };
+    const away = up ? 100 : -100;
+    slot.animate([{ width: `${from}px` }, { width: `${to}px` }], timing);
+    next.animate([{ transform: `translateY(${away}%)` }, { transform: "none" }], timing);
+    if (before) before.animate([{ transform: "none" }, { transform: `translateY(${-away}%)` }], timing).finished.then(() => before.remove(), () => {});
+  };
+
+  // Moves the highlight behind the chosen computer.
+  const slide = () => {
+    const chosen = document.querySelector("input[name=system]:checked")?.parentElement, mark = document.querySelector(".pick i");
+    if (!chosen) return;
+    if (!mark.offsetWidth || !ready) {
+      mark.style.transition = "none";
+      requestAnimationFrame(() => requestAnimationFrame(() => { mark.style.transition = ""; }));
+    }
+    mark.style.width = `${chosen.offsetWidth}px`;
+    mark.style.transform = `translateX(${chosen.offsetLeft}px)`;
+  };
+  new ResizeObserver(slide).observe(document.querySelector(".pick"));
+
   const update = () => {
     const count = picks().length;
     remember.set("picks", picks().join(","));
     $("count").textContent = count ? `${count} of ${boxes.length} ticked` : "Nothing ticked";
     $("all").textContent = count === boxes.length ? "Untick all" : "Tick all";
     const what = count ? ` ${count} mod${count === 1 ? "" : "s"}` : "";
-    $("download").textContent = `Download${what}${{ windows: " for Windows", mac: " for Mac" }[system()] || ""}`;
+    const where = { windows: " for Windows", mac: " for Mac" }[system()] || "";
+    $("download").setAttribute("aria-label", `Download${what}${where}`);
+    roll($("roll-count"), what, count >= lastCount);
+    roll($("roll-system"), where, system() === "mac");
+    lastCount = count;
+    slide();
     for (const guide of document.querySelectorAll("[data-guide]")) guide.hidden = guide.dataset.guide !== (system() || "windows");
   };
   const guess = guessSystem(navigator);
@@ -142,12 +184,12 @@ async function start() {
       link.remove();
       setTimeout(() => URL.revokeObjectURL(link.href), 60000);
       say("Downloaded. Now follow the install steps.");
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      $("install").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      $("install").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
     } catch {
       say("The download didn't finish. Check your connection and try again.");
     }
     $("download").disabled = false;
   });
   update();
+  ready = true;
 }
