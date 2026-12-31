@@ -1,0 +1,78 @@
+RISK OF RAIN 2 MODS
+===================
+
+You need your own copy of Risk of Rain 2 on Steam, up to date.
+This makes a separate modded copy. Your normal game isn't changed.
+Everyone playing together needs this same version of the mods.
+
+
+WINDOWS
+-------
+1. Right-click the zip and choose Extract All.
+2. Open the new folder and double-click "Install on Windows".
+   If Windows shows a blue warning, click More info, then Run anyway.
+3. Open "Risk of Rain 2 Modded" from your desktop.
+
+
+MAC (M1 or newer)
+-----------------
+1. Install the native Mac version of the game first (the separate RoR2-Mac
+   download from Jake). Skip this if you already have it.
+2. Unzip this folder.
+3. Open Terminal. Type the word bash and a space, drag "Install on Mac" into
+   the Terminal window, then press Enter.
+4. Open Steam, then "Risk of Rain 2 Modded" from the Applications folder
+   inside your home folder.
+
+
+PLAYING TOGETHER
+----------------
+- Open the modded game BEFORE you accept an invite. Otherwise Steam may open
+  the normal game.
+- The title screen has a "Saved runs" button. If it's missing, you're in the
+  normal game (or you didn't tick Run saves in the mod shop).
+- You can tick different mods in the shop and still play together. The host's
+  ticks decide what is in the run.
+- You can join a run that has already started.
+- Runs are saved on the host's computer. Only the host can load them.
+
+
+WHAT'S IN IT
+------------
+If you got this from the mod shop, you have only the ones you ticked.
+
+All of our artifacts start switched on in a new lobby, together with the
+game's Command and Sacrifice. Switch off any you don't want.
+
+- Artifact of Thought: everyone starts with a Moment of Thought, a new common
+  item. Each one you hold gives 5 seconds in which nothing can hurt you while
+  you choose an item (you don't heal either). More turn up in chests.
+- Artifact of Light: a beam of light shows where the Newt Altars are.
+- Artifact of Return: the Void Fields portal in the cave under the Bazaar opens
+  on every visit, and the enemies there keep their strength.
+- Artifact of Keeping: you keep your items in the Winnowing, the level behind
+  the Anima Portal that normally takes them away.
+- Mr BIG: every enemy has a 5% chance to turn up solid gold, and 2 to 5 times
+  the size, health and damage.
+- The MAN: the longer you stay in a level, the more likely a hero comes for
+  you, with a boss's health and 10 items (more every level). Kill him and he
+  bursts into 5 items, rarer the further you are.
+- Artifact of Grudge: whatever last killed a player comes back in the next
+  level as a boss with some of that player's items. Kill it for gold and an
+  item. Each time it kills again it gets stronger.
+- Artifact of Offering: a golden altar is hidden somewhere in every level,
+  with no marker. Give it 5 items between you, one at a time. If everyone then
+  dies, the level begins again with the items you have left. A rescue you
+  don't use stays with you, and you can't buy a second one while you hold it.
+  Each offering costs double the last: 5, 10, 20. With this artifact on, a
+  save only loads from the title screen.
+- Run saves: the game saves as you play. Pause, then Saves. Loading puts you at
+  the start of that level with everything you've collected.
+- Faster start: no opening cutscene, straight to the menu once it's loaded.
+
+
+REMOVING IT
+-----------
+Windows: delete the desktop shortcut, then the folder
+         "Risk of Rain 2 Modded" inside %LOCALAPPDATA%\RoR2 Mods
+Mac:     delete "Risk of Rain 2 Modded" from that same Applications folder.

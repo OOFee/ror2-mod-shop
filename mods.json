@@ -1,0 +1,13 @@
+[
+  {"pick": "MrBig", "icon": "mrbig", "large": true, "name": "Mr BIG", "size": "big", "text": "1 in 20 enemies turns up solid gold, at 2 to 5 times the size, health and damage."},
+  {"pick": "TheMan", "icon": "theman", "name": "The MAN", "size": "wide", "text": "Stay too long in a level and a hero comes for you, with a boss's health and 10 items. Kill him and he bursts into 5 items."},
+  {"pick": "Grudge", "icon": "grudge", "name": "Artifact of Grudge", "text": "Whatever killed you comes back next level as a boss, carrying some of your items."},
+  {"pick": "Offering", "icon": "offering", "name": "Artifact of Offering", "text": "Find the hidden altar and give it 5 items. If everyone dies, the level begins again."},
+  {"pick": "Thought", "icon": "thought", "name": "Artifact of Thought", "text": "Start with a new item that keeps you safe for 5 seconds while you choose."},
+  {"pick": "Keeping", "icon": "keeping", "name": "Artifact of Keeping", "text": "Take your items into the Winnowing instead of going in with nothing."},
+  {"pick": "Return", "icon": "return", "name": "Artifact of Return", "text": "The Void Fields portal under the Bazaar is open on every visit."},
+  {"pick": "Light", "icon": "light", "name": "Artifact of Light", "text": "A beam of light shows you every Newt Altar."},
+  {"pick": "Saves", "name": "Run saves", "extra": true, "text": "Runs save as you play, and friends can join part way through."},
+  {"pick": "FastStart", "name": "Faster start", "extra": true, "text": "No opening cutscene, and quicker loading. Works for you whoever hosts."},
+  {"pick": "Lobby", "name": "Command and Sacrifice", "extra": true, "text": "The game's own two artifacts start switched on, if you've unlocked them."}
+]

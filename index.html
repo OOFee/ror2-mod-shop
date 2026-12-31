@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk of Rain 2 mod shop</title>
+<meta name="description" content="Tick the mods you want and download them for Windows or Mac.">
+<meta name="theme-color" content="#43308f">
+<link rel="icon" href="icons/mrbig-on.png">
+<style>
+@font-face{font-family:Big;src:url(BowlbyOne.ttf);font-display:swap}
+:root{--violet:#43308f;--deep:#2b1d66;--floor:#37267a;--dusk:#6a4fc4;--gold:#ffc21a;--cream:#fff4cc;--lilac:#e8d6ff}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--floor)}
+body{color:var(--lilac);font:500 17px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--floor);-webkit-text-size-adjust:100%}
+main,.hero div,.bar div{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,.name{font-family:Big,"Arial Black",sans-serif;font-weight:400;color:var(--cream)}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+
+.hero{position:relative;overflow:hidden;background:var(--violet);padding:clamp(40px,7vw,84px) 0 clamp(84px,11vw,140px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero div{position:relative}
+h1{font-size:clamp(38px,7.4vw,92px);line-height:1.02;letter-spacing:-.02em;color:var(--gold);--edge:clamp(4px,.6vw,8px);text-shadow:calc(var(--edge)*1.000) calc(var(--edge)*0.000) 0 var(--deep),calc(var(--edge)*0.966) calc(var(--edge)*0.259) 0 var(--deep),calc(var(--edge)*0.866) calc(var(--edge)*0.500) 0 var(--deep),calc(var(--edge)*0.707) calc(var(--edge)*0.707) 0 var(--deep),calc(var(--edge)*0.500) calc(var(--edge)*0.866) 0 var(--deep),calc(var(--edge)*0.259) calc(var(--edge)*0.966) 0 var(--deep),calc(var(--edge)*0.000) calc(var(--edge)*1.000) 0 var(--deep),calc(var(--edge)*-0.259) calc(var(--edge)*0.966) 0 var(--deep),calc(var(--edge)*-0.500) calc(var(--edge)*0.866) 0 var(--deep),calc(var(--edge)*-0.707) calc(var(--edge)*0.707) 0 var(--deep),calc(var(--edge)*-0.866) calc(var(--edge)*0.500) 0 var(--deep),calc(var(--edge)*-0.966) calc(var(--edge)*0.259) 0 var(--deep),calc(var(--edge)*-1.000) calc(var(--edge)*0.000) 0 var(--deep),calc(var(--edge)*-0.966) calc(var(--edge)*-0.259) 0 var(--deep),calc(var(--edge)*-0.866) calc(var(--edge)*-0.500) 0 var(--deep),calc(var(--edge)*-0.707) calc(var(--edge)*-0.707) 0 var(--deep),calc(var(--edge)*-0.500) calc(var(--edge)*-0.866) 0 var(--deep),calc(var(--edge)*-0.259) calc(var(--edge)*-0.966) 0 var(--deep),calc(var(--edge)*-0.000) calc(var(--edge)*-1.000) 0 var(--deep),calc(var(--edge)*0.259) calc(var(--edge)*-0.966) 0 var(--deep),calc(var(--edge)*0.500) calc(var(--edge)*-0.866) 0 var(--deep),calc(var(--edge)*0.707) calc(var(--edge)*-0.707) 0 var(--deep),calc(var(--edge)*0.866) calc(var(--edge)*-0.500) 0 var(--deep),calc(var(--edge)*0.966) calc(var(--edge)*-0.259) 0 var(--deep)}
+.hero p{margin-top:22px;font-size:clamp(18px,2vw,23px);color:var(--cream);max-width:34em}
+.hero .note{font-size:17px;background:var(--deep);padding:12px 16px;border-radius:8px;width:fit-content}
+
+main{position:relative;margin-top:clamp(-84px,-6vw,-48px)}
+#artifacts{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(224px,auto)}
+.mod{position:relative;display:flex;flex-direction:column;padding:20px;border-radius:10px;background:var(--deep);border:3px solid var(--dusk);cursor:pointer;transition:background-color .15s,border-color .15s}
+.mod:hover{border-color:var(--lilac)}
+.mod:has(input:checked){background:#5540ab;border-color:var(--gold)}
+.mod:has(input:focus-visible){outline:3px solid var(--cream);outline-offset:3px}
+.mod input{appearance:none;position:absolute;top:16px;right:16px;width:32px;height:32px;border:3px solid var(--lilac);border-radius:7px;cursor:pointer;outline:0}
+.mod input:checked{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.500l5 5 10-11' fill='none' stroke='%232b1d66' stroke-width='4.5'/%3E%3C/svg%3E") center/100%}
+.icon{width:72px;height:72px;margin-bottom:auto}
+.icon img{width:100%;height:100%;display:block}
+.mod input:not(:checked)~.icon .on,.mod input:checked~.icon .off{display:none}
+.name,.text{display:block}
+.name{font-size:19px;line-height:1.15;margin:16px 0 6px}
+.text{font-size:16px;line-height:1.38}
+.big{grid-area:span 2/span 2;padding:30px}
+.big .icon{width:min(250px,62%);height:auto}
+.big .name{font-size:clamp(44px,5.4vw,70px);line-height:1}
+.big .text{font-size:21px;max-width:24em}
+.big:has(input:checked){background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.big:has(input:checked) .name{color:var(--deep)}
+.big input:checked{background-color:var(--cream);border-color:var(--deep)}
+.wide{grid-column:span 2}
+.wide .name{font-size:27px}
+.wide .text{max-width:30em}
+
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:56px 0 18px}
+#extras{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+#extras .mod{padding-right:64px}
+#extras .name{margin-top:0}
+
+.after{display:grid;grid-template-columns:1.25fr 1fr;gap:0 64px;padding-bottom:64px}
+#install{scroll-margin-top:0}
+ol{padding-left:1.4em;display:grid;gap:12px}
+li::marker{color:var(--gold);font-weight:700}
+.after p+p{margin-top:12px}
+.after b{color:var(--cream)}
+
+.bar{position:sticky;bottom:0;background:var(--gold);color:var(--deep);z-index:2}
+.bar div{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+#count{font-weight:700;min-width:8.4em}
+button,.pick span{font:700 17px/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--deep);min-height:46px}
+button{cursor:pointer;border:0;border-radius:8px;padding:0 20px}
+#all{background:none;border:3px solid var(--deep);padding:0 16px}
+#download{background:var(--deep);color:var(--cream);min-width:17em}
+#download:hover{background:var(--violet)}
+#download:disabled{opacity:.6;cursor:default}
+.pick{border:3px solid var(--deep);border-radius:8px;padding:0;display:flex;margin-left:auto}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick span{display:grid;place-items:center;padding:0 16px;min-height:40px}
+.pick input:checked+span{background:var(--deep);color:var(--cream)}
+.pick input:focus-visible+span{outline:3px solid var(--violet);outline-offset:4px}
+.bar :focus-visible{outline-color:var(--violet)}
+#status{flex-basis:100%;font-weight:700}
+#status:empty{display:none}
+
+@media (max-width:1000px){
+  #extras{grid-template-columns:1fr}
+  .after{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  #artifacts{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .big .icon{margin-bottom:28px}
+  .bar div{gap:12px 14px}
+  #count{min-width:0}
+  #download{flex:1;min-width:0;padding:0 12px;white-space:nowrap}
+}
+@media (max-width:560px){
+  main,.hero div,.bar div{width:calc(100% - 32px)}
+  #artifacts{grid-template-columns:1fr;gap:10px}
+  .big,.wide{grid-area:auto}
+  .mod:not(.big){display:grid;grid-template-columns:52px 1fr;column-gap:14px;padding:16px 60px 16px 16px}
+  #extras .mod{display:block}
+  .mod:not(.big) .icon{width:52px;height:52px;grid-row:span 2}
+  .mod:not(.big) .name{margin:0 0 4px;font-size:18px}
+  .big{padding:22px}
+  .big .icon{width:150px;margin-bottom:8px}
+  .big .text{font-size:18px}
+  .bar div{gap:10px;padding-top:10px}
+  #count{display:none}
+  #all{flex:1;padding:0 8px;white-space:nowrap}
+  #all{order:1}
+  .pick{order:2;margin:0;flex:1}
+  .pick label{flex:1}
+  #download{order:3;flex:1 1 100%}
+  .pick span{padding:0 10px}
+  #status{order:4}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 190L150 90 260 160 420 30 640 140 800 20 1010 130 1200 50V500H0Z" fill="#4b379c"/><path d="M0 330L120 230 230 300 330 250 480 390 720 360 880 240 1000 310 1110 220 1200 280V500H0Z" fill="#5a42b3"/><path d="M0 460L240 425 560 445 900 420 1200 455V500H0Z" fill="#37267a"/></svg>
+  <div>
+    <h1>Risk of Rain&nbsp;2<br>mod shop</h1>
+    <p>Tick the mods you want, then download them for your computer. They're free, and your normal game isn't changed.</p>
+    <p class="note" id="phone" hidden>You're on a phone or tablet. Open this page on the computer you play on to install the mods.</p>
+  </div>
+</header>
+<main>
+  <noscript><p>This page needs JavaScript to pack your picks. Without it, you can <a href="RoR2-Mods-everything.zip">download all the mods</a> for Windows and Mac.</p></noscript>
+  <div id="artifacts" role="group" aria-label="Artifacts"></div>
+  <h2>Also in the shop</h2>
+  <div id="extras" role="group" aria-label="Other mods"></div>
+  <div class="after">
+    <section id="install">
+      <div data-guide="windows">
+        <h2>Install on Windows</h2>
+        <ol>
+          <li>Have Risk of Rain 2 installed from Steam and up to date, with about 6 GB free.</li>
+          <li>Right-click the zip and choose Extract All.</li>
+          <li>Open the new folder and double-click <b>Install on Windows</b>. If a blue warning appears, click More info, then Run anyway.</li>
+          <li>Play from <b>Risk of Rain 2 Modded</b> on your desktop.</li>
+        </ol>
+      </div>
+      <div data-guide="mac" hidden>
+        <h2>Install on Mac</h2>
+        <ol>
+          <li>You need an M1 or newer Mac, and the native Mac version of the game first. Steam doesn't have it: ask Jake for the RoR2-Mac download.</li>
+          <li>Double-click the zip to open it.</li>
+          <li>Open Terminal, type <b>bash</b> and a space, drag <b>Install on Mac</b> into the window and press Enter.</li>
+          <li>Open Steam, then <b>Risk of Rain 2 Modded</b> from the Applications folder inside your home folder.</li>
+        </ol>
+      </div>
+    </section>
+    <section>
+      <h2>Playing together</h2>
+      <p>Everyone needs mod version <b data-version></b>. You don't need to tick the same mods: the host's ticks decide what's in the run.</p>
+      <p>Windows and Mac can play together. Open the modded game before you accept an invite.</p>
+      <p>To change your mods, download again and run the installer again. Your saved runs are kept.</p>
+    </section>
+  </div>
+</main>
+<div class="bar"><div>
+  <span id="count"></span>
+  <button type="button" id="all">Tick all</button>
+  <span class="pick" role="radiogroup" aria-label="Your computer">
+    <label><input type="radio" name="system" value="windows"><span>Windows</span></label>
+    <label><input type="radio" name="system" value="mac"><span>Mac</span></label>
+  </span>
+  <button type="button" id="download">Download</button>
+  <span id="status" role="status"></span>
+</div></div>
+<template id="tile"><label class="mod"><input type="checkbox"><span class="icon"></span><span class="name"></span><span class="text"></span></label></template>
+<script src="shop.js"></script>
+</body>
+</html>

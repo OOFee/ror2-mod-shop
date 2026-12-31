@@ -1,0 +1,37 @@
+{
+ "version": "6",
+ "files": [
+  {
+   "name": "Install on Mac.command",
+   "print": "be05c3699281",
+   "only": "mac"
+  },
+  {
+   "name": "Install on Windows.bat",
+   "print": "6d9053a4b03f",
+   "only": "windows"
+  },
+  {
+   "name": "READ ME FIRST.txt",
+   "print": "571158618203"
+  },
+  {
+   "name": "files/ArtifactOfThought.dll",
+   "print": "981441e266c4"
+  },
+  {
+   "name": "files/add-mod.js",
+   "print": "350890499fad",
+   "only": "mac"
+  },
+  {
+   "name": "files/build.txt",
+   "print": "a487373028aa"
+  },
+  {
+   "name": "files/install.ps1",
+   "print": "32fd1604dc91",
+   "only": "windows"
+  }
+ ]
+}
