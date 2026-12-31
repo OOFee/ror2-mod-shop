@@ -1,5 +1,5 @@
 {
- "version": "7",
+ "version": "8",
  "files": [
   {
    "name": "Install on Mac.command",
@@ -13,11 +13,11 @@
   },
   {
    "name": "READ ME FIRST.txt",
-   "print": "e93ae9ff3d55"
+   "print": "15696db27cce"
   },
   {
    "name": "files/ArtifactOfThought.dll",
-   "print": "f0066106c81f"
+   "print": "16737f07400d"
   },
   {
    "name": "files/add-mod.js",
