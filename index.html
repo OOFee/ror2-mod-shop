@@ -38,13 +38,15 @@ main{position:relative;margin-top:clamp(-84px,-6vw,-48px)}
 .icon{width:72px;height:72px;margin-bottom:auto}
 .icon img{width:100%;height:100%;display:block}
 .mod input:not(:checked)~.icon .on,.mod input:checked~.icon .off{display:none}
-.name,.text{display:block}
+.name,.text,.but{display:block}
 .name{font-size:19px;line-height:1.15;margin:16px 0 6px}
 .text{font-size:16px;line-height:1.38}
+.but{font-size:16px;line-height:1.38;font-weight:700;color:var(--gold);margin-top:6px}
 .big{grid-area:span 2/span 2;padding:30px}
 .big .icon{width:min(250px,62%);height:auto}
 .big .name{font-size:clamp(44px,5.4vw,70px);line-height:1}
-.big .text{font-size:21px;max-width:24em}
+.big .text,.big .but{font-size:21px;max-width:24em}
+.big:has(input:checked) .but{color:var(--deep)}
 .big:has(input:checked){background:var(--gold);color:var(--deep);border-color:var(--gold)}
 .big:has(input:checked) .name{color:var(--deep)}
 .big input:checked{background-color:var(--cream);border-color:var(--deep)}
@@ -107,11 +109,11 @@ button{cursor:pointer;border:0;border-radius:8px;padding:0 20px}
   .big,.wide{grid-area:auto}
   .mod:not(.big){display:grid;grid-template-columns:52px 1fr;column-gap:14px;padding:16px 60px 16px 16px}
   #extras .mod{display:block}
-  .mod:not(.big) .icon{width:52px;height:52px;grid-row:span 2}
+  .mod:not(.big) .icon{width:52px;height:52px;grid-row:span 3}
   .mod:not(.big) .name{margin:0 0 4px;font-size:18px}
   .big{padding:22px}
   .big .icon{width:150px;margin-bottom:8px}
-  .big .text{font-size:18px}
+  .big .text,.big .but{font-size:18px}
   .bar div{gap:10px;padding-top:10px}
   #count{display:none}
   #all{flex:1;padding:0 8px;white-space:nowrap}
@@ -179,7 +181,7 @@ button{cursor:pointer;border:0;border-radius:8px;padding:0 20px}
   <button type="button" id="download">Download<span class="roll" id="roll-count"></span><span class="roll" id="roll-system"></span></button>
   <span id="status" role="status"></span>
 </div></div>
-<template id="tile"><label class="mod"><input type="checkbox"><span class="icon"></span><span class="name"></span><span class="text"></span></label></template>
+<template id="tile"><label class="mod"><input type="checkbox"><span class="icon"></span><span class="name"></span><span class="text"></span><span class="but"></span></label></template>
 <script src="shop.js"></script>
 </body>
 </html>
