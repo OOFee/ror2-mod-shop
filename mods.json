@@ -8,6 +8,6 @@
   {"pick": "Return", "icon": "return", "name": "Artifact of Return", "text": "Deep under the Bazaar, the way to the Void Fields never closes. Go back as often as you dare.", "but": "But the enemies remember... and they kept all their items."},
   {"pick": "Light", "icon": "light", "name": "Artifact of Light", "text": "The Newt Altars can't hide any more. Follow the beam of light."},
   {"pick": "Saves", "name": "Run saves", "extra": true, "text": "Life got busy halfway through a run? Now you can save it and continue later. Friends can drop in part way too.", "but": "But only the host can load it."},
-  {"pick": "FastStart", "name": "Faster start", "extra": true, "text": "No cutscene, less waiting, more fighting. Works for you whoever hosts."},
+  {"pick": "FastStart", "name": "Faster start", "extra": true, "text": "Skips the cutscene and loads faster every time you open the game. Less waiting, more fighting."},
   {"pick": "Lobby", "name": "Command and Sacrifice", "extra": true, "text": "Already switched on, to save us clicking them every time we play.", "tag": "Ease of life: Jake and Dan's fav mode"}
 ]
