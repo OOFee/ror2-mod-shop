@@ -66,6 +66,8 @@ game's Command and Sacrifice. Switch off any you don't want.
   don't use stays with you, and you can't buy a second one while you hold it.
   Each offering costs double the last: 5, 10, 20. With this artifact on, a
   save only loads from the title screen.
+- Artifact of Reverse Engineering: each level has a 50% chance to be
+  mirrored, left to right. Controls, sound and menus still work as normal.
 - Run saves: the game saves as you play. Pause, then Saves. Loading puts you at
   the start of that level with everything you've collected.
 - Faster start: no opening cutscene, straight to the menu once it's loaded.
