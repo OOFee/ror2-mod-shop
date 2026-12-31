@@ -91,19 +91,20 @@ async function start() {
       if (mod[part]) tile.querySelector(`.${part}`).textContent = mod[part]; else tile.querySelector(`.${part}`).remove();
     }
     const pictures = tile.querySelector(".icon");
-    if (mod.icon) for (const state of ["on", "off"]) {
+    for (const state of ["on", "off"]) {
       const img = document.createElement("img");
-      img.src = mod.large ? `${mod.icon}-large-${state}.svg` : `icons/${mod.icon}-${state}.png`;
+      img.src = mod.svg ? `${mod.svg}-${state}.svg` : `icons/${mod.icon}-${state}.png`;
       img.alt = "";
       img.className = state;
       pictures.append(img);
-    } else pictures.remove();
-    $(mod.extra ? "extras" : "artifacts").append(tile);
+    }
+    $(mod.group).append(tile);
   }
   for (const spot of document.querySelectorAll("[data-version]")) spot.textContent = stock.version;
 
   const boxes = [...document.querySelectorAll(".mod input")];
   const system = () => document.querySelector("input[name=system]:checked")?.value;
+  const groupBoxes = button => boxes.filter(b => $(button.dataset.all).contains(b));
   const picks = () => boxes.filter(b => b.checked).map(b => b.value);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let lastCount = 0, ready = false;
@@ -146,6 +147,10 @@ async function start() {
     const count = picks().length;
     remember.set("picks", picks().join(","));
     $("count").textContent = count ? `${count} of ${boxes.length} ticked` : "Nothing ticked";
+    for (const button of document.querySelectorAll("[data-all]")) {
+      const inside = groupBoxes(button), full = inside.every(b => b.checked);
+      button.textContent = `${full ? "Untick" : "Tick"} these ${inside.length}`;
+    }
     $("all").textContent = count === boxes.length ? "Untick all" : "Tick all";
     const what = count ? ` ${count} mod${count === 1 ? "" : "s"}` : "";
     const where = { windows: " for Windows", mac: " for Mac" }[system()] || "";
@@ -170,6 +175,12 @@ async function start() {
   $("all").addEventListener("click", () => {
     const on = picks().length < boxes.length;
     for (const box of boxes) box.checked = on;
+    say("");
+    update();
+  });
+  for (const button of document.querySelectorAll("[data-all]")) button.addEventListener("click", () => {
+    const inside = groupBoxes(button), on = !inside.every(b => b.checked);
+    for (const box of inside) box.checked = on;
     say("");
     update();
   });
