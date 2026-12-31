@@ -87,7 +87,9 @@ async function start() {
     box.checked = last.includes(mod.pick);
     tile.querySelector(".name").textContent = mod.name;
     tile.querySelector(".text").textContent = mod.text;
-    if (mod.but) tile.querySelector(".but").textContent = mod.but; else tile.querySelector(".but").remove();
+    for (const part of ["but", "tag"]) {
+      if (mod[part]) tile.querySelector(`.${part}`).textContent = mod[part]; else tile.querySelector(`.${part}`).remove();
+    }
     const pictures = tile.querySelector(".icon");
     if (mod.icon) for (const state of ["on", "off"]) {
       const img = document.createElement("img");

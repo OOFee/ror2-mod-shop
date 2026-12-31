@@ -9,5 +9,5 @@
   {"pick": "Light", "icon": "light", "name": "Artifact of Light", "text": "The Newt Altars can't hide any more. Follow the beam of light."},
   {"pick": "Saves", "name": "Run saves", "extra": true, "text": "Every run is remembered. Pick yours back up later, and let friends drop in part way through.", "but": "But only the host can bring one back."},
   {"pick": "FastStart", "name": "Faster start", "extra": true, "text": "No cutscene, less waiting, more fighting. Works for you whoever hosts."},
-  {"pick": "Lobby", "name": "Command and Sacrifice", "extra": true, "text": "Choose your loot, but fight for it. The game's own two artifacts start switched on, if you've unlocked them.", "but": "With Sacrifice, most chests vanish. Enemies drop the items instead."}
+  {"pick": "Lobby", "name": "Command and Sacrifice", "extra": true, "text": "Choose your loot, but fight for it. The game's own two artifacts start switched on, if you've unlocked them.", "tag": "Ease of life: Jake and Dan's fav mode"}
 ]

@@ -42,6 +42,7 @@ main{position:relative;margin-top:clamp(-84px,-6vw,-48px)}
 .name{font-size:19px;line-height:1.15;margin:16px 0 6px}
 .text{font-size:16px;line-height:1.38}
 .but{font-size:16px;line-height:1.38;font-weight:700;color:var(--gold);margin-top:6px}
+.tag{display:block;width:fit-content;margin:10px -44px 0 0;text-wrap:balance;padding:4px 10px;border-radius:6px;background:var(--gold);color:var(--deep);font-size:15px;line-height:1.3;font-weight:700}
 .big{grid-area:span 2/span 2;padding:30px}
 .big .icon{width:min(250px,62%);height:auto}
 .big .name{font-size:clamp(44px,5.4vw,70px);line-height:1}
@@ -181,7 +182,7 @@ button{cursor:pointer;border:0;border-radius:8px;padding:0 20px}
   <button type="button" id="download">Download<span class="roll" id="roll-count"></span><span class="roll" id="roll-system"></span></button>
   <span id="status" role="status"></span>
 </div></div>
-<template id="tile"><label class="mod"><input type="checkbox"><span class="icon"></span><span class="name"></span><span class="text"></span><span class="but"></span></label></template>
+<template id="tile"><label class="mod"><input type="checkbox"><span class="icon"></span><span class="name"></span><span class="text"></span><span class="but"></span><span class="tag"></span></label></template>
 <script src="shop.js"></script>
 </body>
 </html>
