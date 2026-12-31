@@ -8,7 +8,7 @@
   {"pick": "Offering", "group": "convenience", "icon": "offering", "name": "Artifact of Offering", "text": "Somewhere in every level, an altar waits. Feed it 5 items, and when everyone falls, the level begins again.", "but": "But it's greedy. Each offering costs double."},
   {"pick": "Keeping", "group": "convenience", "icon": "keeping", "name": "Artifact of Keeping", "text": "The Winnowing strips everyone bare. Not you. Walk in with everything you own.", "but": "But what you borrow in there, you give back."},
   {"pick": "Light", "group": "convenience", "icon": "light", "name": "Artifact of Light", "text": "The Newt Altars can't hide any more. Follow the beam of light."},
-  {"pick": "Saves", "group": "extras", "name": "Run saves", "text": "Life got busy halfway through a run? Now you can save it and continue later. Friends can drop in part way too.", "but": "But only the host can load it.", "svg": "saves"},
+  {"pick": "Saves", "group": "extras", "name": "Run saves", "text": "Life got busy halfway through a run? Now you can save it and continue later. Friends can drop in part way too.", "svg": "saves"},
   {"pick": "FastStart", "group": "extras", "name": "Faster start", "text": "Skips the cutscene and loads faster every time you open the game.", "tag": "Saves around 90 seconds", "svg": "faststart"},
   {"pick": "Lobby", "group": "extras", "name": "Command and Sacrifice", "text": "Already switched on, to save us clicking them every time we play.", "tag": "Ease of life: Jake and Dan's fav mode", "svg": "lobby"}
 ]
